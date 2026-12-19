@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komali Rajesh | Profile</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: light;
+      --page: #eef2f7;
+      --card: white;
+      --ink: #192742;
+      --muted: #475569;
+      --line: #e2e7ef;
+      --chip: #edf2ff;
+      --accent: #374f9c;
+      --sky: #899bf5;
+      --horizon: #ffccae;
+      --sun: #fff1cb;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --page: #0d1424;
+      --card: #182338;
+      --ink: #f4f6ff;
+      --muted: #b6c3da;
+      --line: #334057;
+      --chip: #283955;
+      --accent: #c2d1ff;
+      --sky: #111944;
+      --horizon: #8069b8;
+      --sun: #e5edff;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      position: relative;
+      width: min(100%, 26rem);
+      min-width: 0;
+      overflow: hidden;
+      text-align: center;
+      background: var(--card);
+      border-radius: 1.6rem;
+      box-shadow: 0 20px 55px #1424491c, 0 3px 10px #14244908;
+    }
+    .cover { display: block; width: 100% }
+    .theme {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .theme:hover { transform: scale(1.06) }
+    button[aria-expanded] {
+      display: block;
+      margin: -.6rem auto 1.4rem;
+      padding: .65rem 1.25rem;
+      min-height: 44px;
+      border: 0;
+      border-radius: 2rem;
+      background: var(--accent);
+      color: var(--card);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[aria-expanded]::after {
+      content: '';
+      display: inline-block;
+      width: .4rem;
+      height: .4rem;
+      margin: 0 0 .2rem .75rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    button[aria-expanded="true"]::after {
+      transform: translateY(.2rem) rotate(225deg);
+    }
+    #about { text-align: left; line-height: 1.6 }
+    #contact-toggle { margin: 1.5rem auto 0 }
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1rem;
+      font-size: .94rem;
+    }
+    #email { user-select: all; min-width: 0; overflow-wrap: anywhere }
+    #copy {
+      display: grid;
+      place-items: center;
+      flex: 0 0 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--chip);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    #copy .tick, #copy.copied .sheets { display: none }
+    #copy.copied .tick { display: block }
+    #status { font-size: .875rem }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+    .sun, .dark .moon { display: none }
+    .dark .sun { display: block }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 6.5rem;
+      aspect-ratio: 1;
+      margin: -3.25rem auto 1rem;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: #273965;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    section { padding: 0 clamp(1rem, 6vw, 2rem) 2.1rem; overflow-wrap: anywhere }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: -.04em }
+    p { margin: .3rem 0 1.6rem; color: var(--muted) }
+    h2 {
+      margin: 0 0 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      padding: .5rem .95rem;
+      border-radius: 2rem;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    :root:not(.dark) section :is(h2, li) { color: #001f3f }
+    @media (hover: hover) and (pointer: fine) {
+      main:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 26px 65px #101c3933, 0 6px 14px #101c3914;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, main, button, .avatar, p, h2, li {
+        transition: background-color .35s ease, color .35s ease,
+                    border-color .35s ease, transform .2s ease, box-shadow .25s ease;
+      }
+      .cover stop { transition: stop-color .35s ease }
+      .cover circle { transition: fill .35s ease }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main:hover, .theme:hover { transform: none }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="cover" viewBox="0 0 416 164" aria-hidden="true">
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="var(--sky)"/>
+        <stop offset=".84" stop-color="var(--horizon)"/>
+      </linearGradient>
+      <path fill="url(#sky)" d="M0 0h416v164H0z"/>
+      <circle cx="133" cy="74" r="31" fill="var(--sun)"/>
+      <path fill="#786ca6" d="M0 108L57 66 110 102 171 81 206 97 284 48 352 89 416 62V164H0Z"/>
+      <path fill="#515c99" d="M0 80L94 124 145 108 197 127 247 106 281 112 358 73 416 99V164H0Z"/>
+      <path fill="#303f76" d="M0 105Q73 112 161 155Q246 142 310 120T416 109V164H0Z"/>
+      <path fill="#1e3058" d="M0 129Q84 132 177 164H416V118Q361 130 305 143T175 152Z"/>
+    </svg>
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+      </svg>
+    </button>
+    <div class="avatar" aria-hidden="true">KR</div>
+    <section>
+      <h1>Komali Rajesh</h1>
+      <p>Entry-level software engineer</p>
+      <button id="about-toggle" type="button" aria-expanded="false" aria-controls="about">About Me</button>
+      <p id="about" hidden>I'm a passionate entry-level software engineer with practical knowledge of Python, JavaScript, HTML, and React. I'm eager to build user-friendly applications, solve real-world problems, and continuously improve my technical skills.</p>
+      <h2>Technical skills</h2>
+      <ul>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>HTML</li>
+      </ul>
+      <button id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact">Contact Me</button>
+      <div id="contact" hidden>
+        <div class="email-row">
+          <span id="email">rajeshkomali94@gmail.com</span>
+          <button id="copy" type="button" aria-label="Copy email address" title="Copy email address">
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <g class="sheets">
+                <rect x="8" y="8" width="13" height="13" rx="2"/>
+                <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+              </g>
+              <path class="tick" d="m4 12 5 5L20 6"/>
+            </svg>
+          </button>
+        </div>
+        <div id="status" role="status"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll('button[aria-controls]').forEach(button => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+    });
+
+    const copyButton = document.querySelector('#copy');
+    const feedback = document.querySelector('#status');
+    let resetTimer;
+    function resetCopy() {
+      clearTimeout(resetTimer);
+      copyButton.classList.remove('copied');
+      feedback.textContent = '';
+    }
+    document.querySelector('#contact-toggle').addEventListener('click', resetCopy);
+    copyButton.addEventListener('click', async () => {
+      resetCopy();
+      try {
+        await navigator.clipboard.writeText(document.querySelector('#email').textContent);
+        copyButton.classList.add('copied');
+        feedback.textContent = 'Email copied!';
+        resetTimer = setTimeout(resetCopy, 2000);
+      } catch {
+        feedback.textContent = 'Select the email address and copy it manually.';
+      }
+    });
+
+    const toggle = document.querySelector('.theme');
+    const root = document.documentElement;
+    function setDarkMode(enabled) {
+      root.classList.toggle('dark', enabled);
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.title = enabled ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    setDarkMode(window.matchMedia('(prefers-color-scheme: dark)').matches);
+    toggle.addEventListener('click', () => setDarkMode(!root.classList.contains('dark')));
+  </script>
+</body>
+</html>
